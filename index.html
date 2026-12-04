@@ -1,1 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自制望远镜项目分享 · 追一颗南仁东星</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<style>
+:root{
+  --bg:#0b1220;
+  --bg-2:#111a2c;
+  --panel:#16223a;
+  --panel-2:#1c2c48;
+  --line:#2a3d5e;
+  --text:#e8eef7;
+  --muted:#9db1cc;
+  --accent:#5cc8ff;
+  --accent-2:#ffb86b;
+  --ok:#7ee0c0;
+  --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
 
+/* ===== 顶部导航 ===== */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,18,32,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+.brand .dot{color:var(--accent)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{font-size:13.5px;color:var(--muted);padding:6px 10px;border-radius:8px;transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--panel)}
+
+/* ===== Hero ===== */
+header.hero{
+  position:relative;min-height:88vh;display:flex;align-items:center;
+  background:linear-gradient(180deg,rgba(11,18,32,.55) 0%,rgba(11,18,32,.78) 55%,var(--bg) 100%),
+    url("assets/hero.jpg") center/cover no-repeat;
+}
+.hero-inner{padding:90px 22px;max-width:var(--maxw);margin:0 auto;width:100%}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--accent);letter-spacing:2px;margin-bottom:22px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--accent)}
+.hero h1{
+  font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(34px,6vw,58px);
+  line-height:1.2;letter-spacing:2px;margin-bottom:18px;
+}
+.hero .sub{font-size:clamp(16px,2.4vw,21px);color:#d7e4f5;max-width:620px;margin-bottom:34px}
+.hero .tagline{font-size:15px;color:var(--muted);border-left:2px solid var(--accent-2);padding-left:16px;margin-bottom:36px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.hero-meta b{color:var(--text);font-weight:500}
+.hero-meta .block span{display:block}
+.hero-meta .block .label{font-size:12px;color:#7e93b3;margin-bottom:2px;letter-spacing:1px}
+
+/* ===== 通用 Section ===== */
+section{padding:72px 0}
+.sec-head{margin-bottom:36px}
+.sec-no{font-size:13px;letter-spacing:3px;color:var(--accent);font-weight:700;margin-bottom:10px}
+.sec-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.4vw,32px);font-weight:700;margin-bottom:8px}
+.sec-head p{color:var(--muted);font-size:15px}
+
+.grid{display:grid;gap:20px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;
+}
+.card h3{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.card h3 .ic{
+  width:34px;height:34px;border-radius:10px;background:var(--panel-2);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.card p{color:var(--muted);font-size:14.5px}
+.card ul{list-style:none;margin-top:6px}
+.card ul li{color:var(--muted);font-size:14.5px;padding-left:20px;position:relative;margin-bottom:8px}
+.card ul li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* 原理 */
+.principle{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.formula{
+  margin-top:22px;background:var(--bg-2);border:1px dashed var(--line);border-radius:14px;
+  padding:20px;text-align:center;
+}
+.formula .eq{font-size:24px;font-weight:700;color:var(--text);letter-spacing:1px}
+.formula .eq sub{font-size:14px;color:var(--accent)}
+.formula .note{font-size:13px;color:var(--muted);margin-top:8px}
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.diagram h3{font-size:15px;margin-bottom:14px;color:var(--muted)}
+.diagram svg{width:100%;height:auto;display:block}
+.src{font-size:12.5px;color:#7e93b3;margin-top:18px}
+
+/* 对比表 */
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+.vs-badge{display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+.vs .card{border-top:3px solid var(--accent)}
+.vs .card.kepler{border-top-color:var(--accent-2)}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:6px 14px;margin-top:14px;font-size:14.5px}
+.kv dt{color:var(--accent);font-weight:500}
+.kepler .kv dt{color:var(--accent-2)}
+.kv dd{color:var(--muted)}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 18px;position:relative}
+.step .num{
+  width:38px;height:38px;border-radius:12px;background:var(--panel-2);color:var(--accent);
+  font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.step h4{font-size:15.5px;margin-bottom:8px}
+.step p{font-size:13.5px;color:var(--muted)}
+.tip{margin-top:22px;font-size:13.5px;color:var(--accent-2);background:rgba(255,184,107,.08);border:1px solid rgba(255,184,107,.25);border-radius:12px;padding:14px 18px}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+thead th{background:var(--panel-2);color:var(--text);text-align:left;padding:14px 18px;font-weight:500;white-space:nowrap}
+tbody td{padding:14px 18px;border-top:1px solid var(--line);color:var(--muted);vertical-align:top}
+tbody td:first-child{color:var(--text);font-weight:500;white-space:nowrap}
+.blank{color:#5f7394;font-style:italic}
+
+/* 收获 */
+.gain .card h3 .ic{background:rgba(126,224,192,.12);color:var(--ok)}
+.next{margin-top:20px;background:var(--bg-2);border:1px solid var(--line);border-radius:16px;padding:20px 24px;font-size:14.5px;color:var(--muted)}
+.next b{color:var(--accent-2)}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:34px 0 40px;margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#7e93b3;font-size:13px}
+.foot .lic{color:var(--muted)}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .cols-3,.steps{grid-template-columns:repeat(2,1fr)}
+  .principle,.cols-2,.vs{grid-template-columns:1fr}
+  .vs-badge{padding:6px 0}
+  .nav-links{display:none}
+}
+@media (max-width:560px){
+  .cols-3,.steps{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .hero-inner{padding:60px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand">自制望远镜<span class="dot"> · </span>项目分享</div>
+    <div class="nav-links">
+      <a href="#origin">缘起目标</a>
+      <a href="#principle">成像原理</a>
+      <a href="#compare">结构对比</a>
+      <a href="#materials">材料工具</a>
+      <a href="#steps">制作步骤</a>
+      <a href="#debug">调试测试</a>
+      <a href="#issues">问题改进</a>
+      <a href="#gains">收获展望</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 封面 ===== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">追一颗「南仁东星」· 科创主题</div>
+    <h1>自制望远镜<br>项目分享</h1>
+    <p class="sub">两片透镜，把远处的世界拉近来看。</p>
+    <p class="tagline">从一片物镜、一片目镜出发，理解光的会聚与放大，动手组装一台能看清远处物体的望远镜。</p>
+    <div class="hero-meta">
+      <div class="block"><span class="label">分享人</span><span><b>何天下 Twaha</b> · 张以言 · 李欣烨 · 江嘉言</span></div>
+      <div class="block"><span class="label">班级</span><span><b>五年级 4 班</b></span></div>
+      <div class="block"><span class="label">日期</span><span><b>2026.12.4</b></span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 01 缘起与目标 ===== -->
+<section id="origin">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">01 · 项目缘起与目标</div>
+      <h2>为什么想做一台望远镜</h2>
+      <p>从日常观察里的一个小问题出发，定下这次动手要完成的目标。</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3><span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5cc8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>项目缘起</h3>
+        <p>平时看远处的景物、月亮和星星都很小，想弄明白：能不能用简单材料，自己做一台把远处物体拉近来看的工具。</p>
+      </div>
+      <div class="card">
+        <h3><span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5cc8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+        </span>项目目标</h3>
+        <ul>
+          <li>理解望远镜的成像原理，说清物镜和目镜各做什么</li>
+          <li>用常见材料组装出一台能看清远处物体的望远镜</li>
+          <li>在动手过程中学会对焦调试，并记录观察结果</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 成像原理 ===== -->
+<section id="principle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">02 · 成像原理</div>
+      <h2>望远镜怎样把远处物体拉近</h2>
+      <p>物镜先把平行光会聚成实像，目镜再把这个实像放大给人眼看。</p>
+    </div>
+    <div class="principle">
+      <div class="card">
+        <h3>物镜：先成实像</h3>
+        <p>长焦距凸透镜把远处物体射来的平行光会聚到焦点，形成一个缩小的实像。</p>
+        <h3 style="margin-top:22px">目镜：再放大</h3>
+        <p>靠近眼睛的目镜把这个实像当作物体，像放大镜一样再放大给人眼看。</p>
+        <div class="formula">
+          <div class="eq">放大率 M = f<sub>o</sub> / f<sub>e</sub></div>
+          <div class="note">f<sub>o</sub> 物镜焦距，f<sub>e</sub> 目镜焦距；物镜焦距越长、目镜焦距越短，放大倍数越大。</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>光路示意：平行光 → 实像 → 放大</h3>
+        <svg viewBox="0 0 720 280" role="img" aria-label="望远镜光路示意图">
+          <!-- 背景轴线 -->
+          <line x1="20" y1="140" x2="700" y2="140" stroke="#2a3d5e" stroke-width="1" stroke-dasharray="6 6"/>
+          <!-- 入射平行光 -->
+          <g stroke="#5cc8ff" stroke-width="1.6" fill="none">
+            <line x1="30" y1="90" x2="200" y2="90"/>
+            <line x1="30" y1="140" x2="200" y2="140"/>
+            <line x1="30" y1="190" x2="200" y2="190"/>
+          </g>
+          <!-- 物镜 凸透镜 -->
+          <path d="M200 60 C 226 95,226 185,200 220 C 174 185,174 95,200 60 Z" fill="rgba(92,200,255,.18)" stroke="#5cc8ff" stroke-width="2"/>
+          <!-- 会聚光线到焦点 -->
+          <g stroke="#5cc8ff" stroke-width="1.4" fill="none">
+            <line x1="200" y1="90" x2="380" y2="140"/>
+            <line x1="200" y1="140" x2="380" y2="140"/>
+            <line x1="200" y1="190" x2="380" y2="140"/>
+          </g>
+          <!-- 实像（小箭头） -->
+          <line x1="380" y1="140" x2="380" y2="108" stroke="#ffb86b" stroke-width="2.5"/>
+          <path d="M380 108 l-6 12 h12 Z" fill="#ffb86b"/>
+          <!-- 目镜 凸透镜 -->
+          <path d="M520 72 C 542 102,542 178,520 208 C 498 178,498 102,520 72 Z" fill="rgba(255,184,107,.16)" stroke="#ffb86b" stroke-width="2"/>
+          <!-- 目镜放大后出射 -->
+          <g stroke="#ffb86b" stroke-width="1.4" fill="none">
+            <line x1="380" y1="108" x2="520" y2="112"/>
+            <line x1="380" y1="140" x2="520" y2="140"/>
+            <line x1="380" y1="140" x2="520" y2="168"/>
+            <line x1="520" y1="112" x2="690" y2="80"/>
+            <line x1="520" y1="140" x2="690" y2="140"/>
+            <line x1="520" y1="168" x2="690" y2="200"/>
+          </g>
+          <!-- 放大虚像箭头 -->
+          <line x1="660" y1="140" x2="660" y2="66" stroke="#ffb86b" stroke-width="2.5"/>
+          <path d="M660 66 l-7 13 h14 Z" fill="#ffb86b"/>
+          <!-- 标注 -->
+          <g font-size="13" fill="#9db1cc" font-family="inherit">
+            <text x="30" y="76">远处物体的平行光</text>
+            <text x="176" y="244">物镜</text>
+            <text x="360" y="166">焦点 F · 实像</text>
+            <text x="504" y="244">目镜</text>
+            <text x="610" y="56">放大后的像</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="src">资料来源：清华大学出版社《望远镜原理与参数及设计》；国家航天局《望远镜的故事》。</p>
+  </div>
+</section>
+
+<!-- ===== 03 两种结构对比 ===== -->
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">03 · 两种结构对比</div>
+      <h2>伽利略式与开普勒式，差别在哪</h2>
+      <p>目镜用凹透镜还是凸透镜，决定了成像正倒、视场大小和适用场景。</p>
+    </div>
+    <div class="vs">
+      <div class="card">
+        <h3>伽利略望远镜</h3>
+        <dl class="kv">
+          <dt>透镜组合</dt><dd>物镜凸透镜 ＋ 目镜凹透镜</dd>
+          <dt>最终成像</dt><dd>正立的像，没有中间实像</dd>
+          <dt>主要特点</dt><dd>镜筒较短，但视场较窄，放大倍数不高</dd>
+        </dl>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="card kepler">
+        <h3>开普勒望远镜</h3>
+        <dl class="kv">
+          <dt>透镜组合</dt><dd>物镜凸透镜 ＋ 目镜凸透镜</dd>
+          <dt>最终成像</dt><dd>倒立的像，中间有实像</dd>
+          <dt>主要特点</dt><dd>视场宽、成像清晰，镜筒较长，多用于天文观测</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 材料与工具 ===== -->
+<section id="materials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">04 · 材料与工具</div>
+      <h2>准备好这些材料和工具</h2>
+      <p>先备齐光学零件，再准备固定镜筒所需的结构材料与工具。</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>光学零件</h3>
+        <ul>
+          <li>物镜：长焦距凸透镜一片，口径较大</li>
+          <li>目镜：凹透镜或短焦距凸透镜一片，口径较小</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>结构材料与工具</h3>
+        <ul>
+          <li>纸筒两段，粗细配套、可抽动对焦</li>
+          <li>透明胶带或白胶水，用来固定镜片和镜筒</li>
+          <li>剪刀、刻度尺、记号笔</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 制作步骤 ===== -->
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">05 · 制作步骤</div>
+      <h2>五步把望远镜组装起来</h2>
+      <p>从选镜测焦距开始，到安装物镜、目镜，最后调试对焦。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>选镜测焦距</h4>
+        <p>测出物镜、目镜焦距，估算放大倍数。</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>制作镜筒</h4>
+        <p>按焦距截取两段可抽动的筒身。</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>安装物镜</h4>
+        <p>物镜固定在粗筒前端，居中不松动。</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h4>安装目镜</h4>
+        <p>目镜固定在细筒后端，可滑动对焦。</p>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <h4>调试对焦</h4>
+        <p>对准远处景物，抽动细筒至像最清晰。</p>
+      </div>
+    </div>
+    <div class="tip">提示：各步的筒长、镜片间距和实测焦距，请对照项目记录填写。</div>
+  </div>
+</section>
+
+<!-- ===== 06 调试与测试 ===== -->
+<section id="debug">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">06 · 调试与测试</div>
+      <h2>怎样调出清晰的像</h2>
+      <p>围绕对焦、居中、遮光和稳定四个要点反复调整，并把观察结果记录下来。</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>调试要点</h3>
+        <ul>
+          <li><b style="color:var(--text)">对焦：</b>对准远处楼房或树木，抽动目镜筒直到景物边缘最清晰</li>
+          <li><b style="color:var(--text)">居中：</b>检查两片镜片都在镜筒中心，没有偏移或遮挡</li>
+          <li><b style="color:var(--text)">遮光：</b>镜筒接缝不漏光，筒内尽量避免反光</li>
+          <li><b style="color:var(--text)">稳定：</b>手持容易抖动，尽量放在支架或稳固依托上观察</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>我的观察记录（待填）</h3>
+        <div class="tbl-wrap" style="border:none">
+          <table>
+            <thead><tr><th>观测对象</th><th>看到的现象</th><th>清晰度</th></tr></thead>
+            <tbody>
+              <tr><td class="blank">待填写</td><td class="blank">待填写</td><td class="blank">待填写</td></tr>
+              <tr><td class="blank">待填写</td><td class="blank">待填写</td><td class="blank">待填写</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="src">可记录观测方向或距离、放大后的样子，以及哪里还不够清楚。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 问题与改进 ===== -->
+<section id="issues">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">07 · 问题与改进</div>
+      <h2>遇到的问题和改进办法</h2>
+      <p>对照常见现象排查可能原因，再采取对应的改进办法。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>遇到的问题</th><th>可能原因</th><th>改进办法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>成像模糊、不清晰</td>
+            <td>镜片间距没调好，镜片不居中</td>
+            <td>抽动镜筒重新对焦，校正两片镜片居中</td>
+          </tr>
+          <tr>
+            <td>出现重影或光斑</td>
+            <td>镜片偏移，筒内漏光、反光</td>
+            <td>固定镜片位置，对筒内做遮光处理</td>
+          </tr>
+          <tr>
+            <td>画面晃动、难看清</td>
+            <td>手持不稳，镜筒偏轻</td>
+            <td>加装支架或依托，必要时加重镜筒</td>
+          </tr>
+          <tr>
+            <td>视野小、边缘发黑</td>
+            <td>口径不匹配，镜片被遮挡</td>
+            <td>检查口径与居中，清除边缘遮挡</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">以上为自制望远镜的常见情况，实际遇到的问题与对策请按项目记录补充。</p>
+  </div>
+</section>
+
+<!-- ===== 08 收获与展望 ===== -->
+<section id="gains">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">08 · 收获与展望</div>
+      <h2>这次项目我们收获了什么</h2>
+      <p>从知识、能力两方面总结收获，并规划下一步可以继续改进的方向。</p>
+    </div>
+    <div class="grid cols-3 gain">
+      <div class="card">
+        <h3><span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        </span>学到的知识</h3>
+        <ul>
+          <li>物镜会聚成实像，目镜再把像放大</li>
+          <li>放大率等于物镜焦距除以目镜焦距</li>
+          <li>伽利略式成正像，开普勒式成倒像</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
+        </span>能力上的进步</h3>
+        <ul>
+          <li>按步骤组装镜片与镜筒</li>
+          <li>出现问题时排查原因并调试</li>
+          <li>坚持观察并记录结果</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="ic">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7ee0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+        </span>下一步改进</h3>
+        <ul>
+          <li>加固镜筒与支架，减少晃动</li>
+          <li>更换不同焦距目镜，比较放大效果</li>
+          <li>观测月亮和远处目标并留存记录</li>
+        </ul>
+      </div>
+    </div>
+    <div class="next">
+      <b>展望：</b>加固镜筒与支架减少晃动 · 更换不同焦距目镜比较放大效果 · 观测月亮和远处目标并留存记录。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer>
+  <div class="wrap foot">
+    <div>自制望远镜项目分享 · 五年级 4 班 · 2026.12.4</div>
+    <div class="lic">本作品仓库具有 Copyright © 与 Apache License</div>
+  </div>
+</footer>
+
+</body>
+</html>
